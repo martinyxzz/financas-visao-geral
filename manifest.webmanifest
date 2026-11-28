@@ -1,0 +1,12 @@
+{
+  "name": "Finanças — Controle pessoal",
+  "short_name": "Finanças",
+  "description": "Receitas, despesas, contas e valores a receber.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f5fa",
+  "theme_color": "#f4f5fa",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
