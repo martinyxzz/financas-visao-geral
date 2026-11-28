@@ -1,18 +1,46 @@
-# Finanças - Gerencie suas finanças
+# Finanças — Visão Geral
 
-## Estrutura
+Aplicação web responsiva e instalável como PWA para organizar finanças pessoais. Registra receitas, despesas, contas a pagar, orçamentos e valores emprestados, com dados sincronizados pelo Supabase.
 
-- `index.html`: página inicial do aplicativo.
-- `css/style.css`: estilos e referências às fontes.
-- `js/app.js`: lógica da aplicação.
-- `config/config.js`: configuração pública do Supabase.
-- `fonts/`: fontes locais.
-- `manifest.webmanifest`, `icon.svg` e `service-worker.js`: instalação e funcionamento offline (PWA).
+## Recursos
 
-## Configuração e execução
+- Painel mensal com saldo, receitas, despesas, valores a receber e despesas por categoria.
+- Cadastro, edição, pesquisa e filtros de lançamentos financeiros.
+- Calendário de vencimentos e compromissos financeiros.
+- Orçamentos mensais por categoria.
+- Recorrências semanais, mensais e anuais para receitas e despesas.
+- Controle de valores emprestados, pagamentos recebidos e saldos em aberto.
+- Categorias e formas de pagamento personalizáveis.
+- Exportação e importação de backup em JSON.
+- Autenticação de usuários, recuperação de senha e tema claro/escuro.
+- Interface responsiva, fontes locais e recursos de PWA.
 
-1. Revise `config/config.js` e informe a URL e a chave publicável do seu projeto Supabase. Nunca coloque uma chave secreta nesse arquivo.
-2. Publique a pasta em um servidor web com HTTPS para usar o login, o service worker e os recursos PWA. A abertura direta por `file://` não oferece todos esses recursos.
-3. Configure no Supabase as tabelas, políticas de acesso e autenticação que a aplicação já espera.
+## Tecnologias
 
+- HTML5, CSS3 e JavaScript sem framework.
+- Supabase Auth para autenticação.
+- Supabase REST API/PostgreSQL para persistência dos dados.
+- Web App Manifest e Service Worker para instalação e cache dos recursos da aplicação.
 
+## Estrutura do projeto
+
+```text
+.
+├── index.html
+├── config/
+│   └── config.js
+├── css/
+│   └── style.css
+├── js/
+│   └── app.js
+├── fonts/
+├── icon.svg
+├── manifest.webmanifest
+└── service-worker.js
+```
+
+## Configuração
+
+1. Crie ou selecione um projeto no [Supabase](https://supabase.com/).
+2. No painel do Supabase, configure a autenticação por e-mail e crie as tabelas e políticas de acesso necessárias. A aplicação consulta as tabelas `transactions`, `debts` e `debt_payments`; os dados pessoais de categorias, formas de pagamento, orçamentos e recorrências são salvos nos metadados do usuário.
+3. Em `config/config.js`, informe a URL do projeto e uma chave **publicável** (`sb_publishable_...` ou `anon`):
